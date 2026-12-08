@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOKASI: res/menu/menu_beranda.xml -->
+<!-- FUNGSI: option menu (titik tiga) di toolbar Beranda -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menuKalkulator"
+        android:title="Kalkulator Kehamilan"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuEdukasi"
+        android:title="Edukasi Kehamilan"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuTentang"
+        android:title="Tentang Aplikasi"
+        app:showAsAction="never" />
+</menu>

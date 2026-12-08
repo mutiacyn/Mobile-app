@@ -16,4 +16,8 @@ interface JadwalDao {
 
     @Query("DELETE FROM jadwal WHERE id = :id")
     suspend fun deleteById(id: Int)
+
+    // Hapus beberapa jadwal sekaligus (dipakai menu "Hapus Jadwal yang Lewat")
+    @Query("DELETE FROM jadwal WHERE id IN (:ids)")
+    suspend fun deleteByIds(ids: List<Int>)
 }

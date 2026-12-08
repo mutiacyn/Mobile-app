@@ -3,6 +3,7 @@ package com.example.mutia.Kesehatan
 import android.os.Bundle
 import android.text.InputType
 import android.util.Log
+import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.AdapterView
@@ -323,10 +324,21 @@ class CatatanKesehatanActivity : AppCompatActivity() {
         }
     }
 
+    // Option menu (titik tiga) di toolbar
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_catatan_kesehatan, menu)
+        return true
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
                 finish()
+                true
+            }
+            R.id.menuMuatUlang -> {
+                loadData()      // ambil ulang data dari Supabase
+                Toast.makeText(this, "Memuat ulang data...", Toast.LENGTH_SHORT).show()
                 true
             }
             else -> super.onOptionsItemSelected(item)

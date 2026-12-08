@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
 import android.util.Log
+import android.view.Menu
 import android.view.MenuItem
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -232,6 +233,11 @@ class KontakBidanActivity : AppCompatActivity() {
     // (ACTION_DIAL tidak butuh izin CALL_PHONE)
     private fun bukaTelepon(kontak: Kontak) {
         val nomor = kontak.noTelepon.filter { it.isDigit() || it == '+' }
+        bukaDialer(nomor)
+    }
+
+    // Membuka aplikasi telepon dengan nomor terisi (belum langsung menelepon)
+    private fun bukaDialer(nomor: String) {
         try {
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$nomor")))
         } catch (e: ActivityNotFoundException) {
@@ -273,10 +279,31 @@ class KontakBidanActivity : AppCompatActivity() {
         }
     }
 
+    // Option menu (titik tiga) di toolbar
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_kontak_bidan, menu)
+        return true
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
                 finish()
+                true
+            }
+            R.id.menuMuatUlang -> {
+                loadData()      // ambil ulang data dari Supabase
+                Toast.makeText(this, "Memuat ulang kontak...", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.menuDarurat -> {
+                // 119 = layanan darurat medis / ambulans (PSC 119)
+                AlertDialog.Builder(this)
+                    .setTitle("Telepon Darurat")
+                    .setMessage("Buka aplikasi telepon untuk menghubungi 119 (layanan darurat medis/ambulans)?")
+                    .setPositiveButton("Buka Telepon") { _, _ -> bukaDialer("119") }
+                    .setNegativeButton("Batal", null)
+                    .show()
                 true
             }
             else -> super.onOptionsItemSelected(item)

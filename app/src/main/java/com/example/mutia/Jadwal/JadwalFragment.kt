@@ -7,6 +7,11 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.mutia.Data.AppDatabase
+import com.example.mutia.Data.Entity.JadwalEntity
 import com.example.mutia.Data.Entity.toModel
 import com.example.mutia.Jadwal.Form.JadwalFormActivity
 import com.example.mutia.Notifikasi.PengingatHelper
@@ -27,6 +33,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 import java.util.Locale
 
 class JadwalFragment : Fragment() {
@@ -136,9 +145,91 @@ class JadwalFragment : Fragment() {
         // ---------- Tombol Tambah Jadwal ----------
         binding.btnTambahJadwal.setOnClickListener {
 //            Toast.makeText(ctx, "Tambah jadwal", Toast.LENGTH_SHORT).show()
-            val intent = Intent(requireContext(), JadwalFormActivity::class.java)
-            intent.putExtra(JadwalFormActivity.EXTRA_DATE, tanggalDipilih)
-            startActivity(intent)
+            bukaFormTambah()
+        }
+
+        pasangOptionMenu()
+    }
+
+    private fun bukaFormTambah() {
+        val intent = Intent(requireContext(), JadwalFormActivity::class.java)
+        intent.putExtra(JadwalFormActivity.EXTRA_DATE, tanggalDipilih)
+        startActivity(intent)
+    }
+
+    // Option menu (titik tiga) di toolbar Jadwal.
+    // MenuProvider terikat ke viewLifecycleOwner: otomatis hilang saat pindah tab.
+    private fun pasangOptionMenu() {
+        requireActivity().addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.menu_jadwal, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.menuHariIni -> {
+                        kembaliKeHariIni()
+                        true
+                    }
+                    R.id.menuTambahJadwal -> {
+                        bukaFormTambah()
+                        true
+                    }
+                    R.id.menuHapusLewat -> {
+                        konfirmasiHapusYangLewat()
+                        true
+                    }
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+    }
+
+    // Kalender kembali ke bulan ini & tanggal hari ini dipilih
+    private fun kembaliKeHariIni() {
+        val sekarang = Calendar.getInstance()
+        bulanTampil.time = sekarang.time
+        bulanTampil.set(Calendar.DAY_OF_MONTH, 1)
+        tanggalDipilih = keyFormat.format(sekarang.time)
+        renderKalender()
+    }
+
+    // Waktu jadwal (tanggal + jam); null jika formatnya tidak valid
+    private fun waktuJadwal(jadwal: JadwalEntity): LocalDateTime? = try {
+        LocalDateTime.of(LocalDate.parse(jadwal.dateKey), LocalTime.parse(jadwal.jam))
+    } catch (e: Exception) {
+        null
+    }
+
+    // [ROOM] Hitung jadwal yang waktunya sudah lewat, lalu minta konfirmasi sebelum dihapus
+    private fun konfirmasiHapusYangLewat() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val sekarang = LocalDateTime.now()
+            val lewat = db.jadwalDao().getAll().filter { waktuJadwal(it)?.isBefore(sekarang) == true }
+            if (_binding == null) return@launch
+
+            if (lewat.isEmpty()) {
+                Toast.makeText(requireContext(), "Tidak ada jadwal yang sudah lewat", Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Hapus Jadwal yang Lewat")
+                .setMessage("Hapus ${lewat.size} jadwal yang waktunya sudah lewat?")
+                .setPositiveButton("Hapus") { _, _ -> hapusBanyak(lewat) }
+                .setNegativeButton("Batal", null)
+                .show()
+        }
+    }
+
+    private fun hapusBanyak(daftar: List<JadwalEntity>) {
+        if (_binding == null) return
+        val ctx = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            db.jadwalDao().deleteByIds(daftar.map { it.id })
+            // Batalkan juga notifikasi pengingat milik jadwal yang dihapus
+            daftar.forEach { PengingatHelper.batalkan(ctx, it.id) }
+            Toast.makeText(ctx, "${daftar.size} jadwal dihapus", Toast.LENGTH_SHORT).show()
+            muatDariDatabase()
         }
     }
     // [ROOM] Muat ulang data setiap halaman tampil (termasuk setelah form ditutup)

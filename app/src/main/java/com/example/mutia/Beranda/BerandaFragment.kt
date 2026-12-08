@@ -3,6 +3,11 @@ package com.example.mutia.Beranda
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -76,6 +81,36 @@ class BerandaFragment : Fragment() {
         binding.cardJanjiMendatang.setOnClickListener {
             (requireActivity() as? BaseActivity)?.navigateToTab(R.id.jadwal)
         }
+
+        pasangOptionMenu()
+    }
+
+    // Option menu (titik tiga) di toolbar Beranda.
+    // MenuProvider terikat ke viewLifecycleOwner: otomatis hilang saat pindah tab.
+    private fun pasangOptionMenu() {
+        requireActivity().addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.menu_beranda, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.menuKalkulator -> {
+                        startActivity(Intent(requireContext(), KehamilanActivity::class.java))
+                        true
+                    }
+                    R.id.menuEdukasi -> {
+                        startActivity(Intent(requireContext(), EdukasiActivity::class.java))
+                        true
+                    }
+                    R.id.menuTentang -> {
+                        startActivity(Intent(requireContext(), DetailActivity::class.java))
+                        true
+                    }
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
     // Dimuat ulang setiap Beranda tampil, termasuk setelah menambah/menghapus jadwal

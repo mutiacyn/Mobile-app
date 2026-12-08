@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOKASI: res/menu/menu_jadwal.xml -->
+<!-- FUNGSI: option menu (titik tiga) di toolbar Jadwal -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menuHariIni"
+        android:title="Kembali ke Hari Ini"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuTambahJadwal"
+        android:title="Tambah Jadwal"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuHapusLewat"
+        android:title="Hapus Jadwal yang Lewat"
+        app:showAsAction="never" />
+</menu>

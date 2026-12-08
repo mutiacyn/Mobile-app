@@ -6,6 +6,11 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -94,9 +99,8 @@ class ProfilFragment : Fragment() {
             ).show()
         }
 
-        // Tombol edit profil & avatar toolbar -> halaman Edit Profil
+        // Tombol edit profil -> halaman Edit Profil
         binding.btnEditProfil.setOnClickListener { bukaEditProfil() }
-        binding.imgAvatarToolbar.setOnClickListener { bukaEditProfil() }
 
         // ListView dengan item custom (ikon + judul + panah)
         binding.listViewMenu.adapter = MenuProfilAdapter()
@@ -108,6 +112,8 @@ class ProfilFragment : Fragment() {
             null
         }
         binding.tvVersi.text = "MomCare versi ${versi ?: "1.0"}"
+
+        pasangOptionMenu()
 
         // Aksi ketika item ListView diklik
         binding.listViewMenu.setOnItemClickListener { _, _, position, _ ->
@@ -151,15 +157,54 @@ class ProfilFragment : Fragment() {
         // Foto profil: foto pilihan Ibu (jika ada), atau gambar bawaan.
         // (URL avatar lama avatar.iran.liara.run sudah tidak aktif / 404)
         val fileFoto = ProfilPref.fileFoto(ctx)
-        listOf(binding.imgAvatar, binding.imgAvatarToolbar).forEach { target ->
-            val request = if (fileFoto.exists()) {
-                // signature: agar Glide memuat ulang saat foto diganti
-                Glide.with(this).load(fileFoto).signature(ObjectKey(fileFoto.lastModified()))
-            } else {
-                Glide.with(this).load(R.drawable.logo_ibu_hamil)
-            }
-            request.circleCrop().into(target)
+        val request = if (fileFoto.exists()) {
+            // signature: agar Glide memuat ulang saat foto diganti
+            Glide.with(this).load(fileFoto).signature(ObjectKey(fileFoto.lastModified()))
+        } else {
+            Glide.with(this).load(R.drawable.logo_ibu_hamil)
         }
+        request.circleCrop().into(binding.imgAvatar)
+    }
+
+    // Option menu (titik tiga) di toolbar Profil.
+    // MenuProvider terikat ke viewLifecycleOwner: otomatis hilang saat pindah tab.
+    private fun pasangOptionMenu() {
+        requireActivity().addMenuProvider(object : MenuProvider {
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.menu_profil, menu)
+            }
+
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when (menuItem.itemId) {
+                    R.id.menuEditProfil -> {
+                        bukaEditProfil()
+                        true
+                    }
+                    R.id.menuBagikan -> {
+                        bagikanAplikasi()
+                        true
+                    }
+                    R.id.menuKeluar -> {
+                        tampilkanDialogLogout()
+                        true
+                    }
+                    else -> false
+                }
+            }
+        }, viewLifecycleOwner, Lifecycle.State.RESUMED)
+    }
+
+    // Bagikan ajakan memakai MomCare lewat pilihan berbagi bawaan Android (WhatsApp, dll.)
+    private fun bagikanAplikasi() {
+        val teks = "Yuk pakai MomCare! Aplikasi pendamping kehamilan untuk mencatat kesehatan, " +
+                "jadwal pemeriksaan dengan pengingat, kalkulator usia kehamilan & HPL, " +
+                "dan edukasi seputar kehamilan."
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "MomCare")
+            putExtra(Intent.EXTRA_TEXT, teks)
+        }
+        startActivity(Intent.createChooser(intent, "Bagikan MomCare lewat"))
     }
 
     private fun bukaEditProfil() {

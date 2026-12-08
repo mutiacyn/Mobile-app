@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOKASI: res/menu/menu_kontak_bidan.xml -->
+<!-- FUNGSI: option menu (titik tiga) di toolbar Kontak Bidan & Dokter -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menuMuatUlang"
+        android:title="Muat Ulang"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuDarurat"
+        android:title="Telepon Darurat (119)"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOKASI: res/menu/menu_profil.xml -->
+<!-- FUNGSI: option menu (titik tiga) di toolbar Profil -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menuEditProfil"
+        android:title="Edit Profil"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuBagikan"
+        android:title="Bagikan Aplikasi"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menuKeluar"
+        android:title="Keluar"
+        app:showAsAction="never" />
+</menu>
