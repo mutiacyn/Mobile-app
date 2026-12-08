@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Notifikasi pengingat jadwal (Android 13+) & pasang ulang pengingat setelah HP restart -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- Agar aplikasi bisa mengecek apakah WhatsApp terpasang (Android 11+) -->
     <queries>
@@ -69,6 +72,18 @@
             android:name=".Kehamilan.KehamilanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Notifikasi pengingat jadwal -->
+        <receiver
+            android:name=".Notifikasi.PengingatReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".Notifikasi.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

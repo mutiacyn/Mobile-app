@@ -1,6 +1,12 @@
 package com.example.mutia
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.example.mutia.Notifikasi.PengingatHelper
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -17,6 +23,19 @@ import kotlin.text.replace
 
 class BaseActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBaseBinding
+
+    // Minta izin notifikasi (Android 13+); jika ditolak aplikasi tetap berjalan normal
+    private val izinNotifikasiLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { diizinkan ->
+            if (!diizinkan) {
+                Toast.makeText(
+                    this,
+                    "Pengingat jadwal tidak akan muncul tanpa izin notifikasi",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -26,6 +45,17 @@ class BaseActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
+        }
+
+        // Channel notifikasi pengingat jadwal + permintaan izin POST_NOTIFICATIONS
+        PengingatHelper.buatChannel(this)
+        // savedInstanceState == null: hanya saat activity baru dibuka, bukan saat layar diputar
+        if (savedInstanceState == null &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            izinNotifikasiLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
 
         replaceFragment(BerandaFragment())

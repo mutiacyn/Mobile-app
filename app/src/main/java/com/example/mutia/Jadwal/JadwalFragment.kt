@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.mutia.Data.AppDatabase
 import com.example.mutia.Data.Entity.toModel
 import com.example.mutia.Jadwal.Form.JadwalFormActivity
+import com.example.mutia.Notifikasi.PengingatHelper
 import com.example.mutia.R
 import com.example.mutia.databinding.FragmentJadwalBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -167,6 +168,8 @@ class JadwalFragment : Fragment() {
         if (_binding == null) return
         viewLifecycleOwner.lifecycleScope.launch {
             db.jadwalDao().deleteById(item.id)
+            // Batalkan notifikasi pengingat milik jadwal yang dihapus
+            PengingatHelper.batalkan(requireContext(), item.id)
             muatDariDatabase()
         }
     }

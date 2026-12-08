@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.mutia.Data.AppDatabase
 import com.example.mutia.Data.Entity.JadwalEntity
+import com.example.mutia.Notifikasi.PengingatHelper
 import com.example.mutia.R
 import com.example.mutia.databinding.ActivityJadwalFormBinding
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -95,7 +96,7 @@ class JadwalFormActivity : AppCompatActivity() {
             binding.btnSimpanJadwal.isEnabled = false
             lifecycleScope.launch {
                 try {
-                    db.jadwalDao().insert(
+                    val idBaru = db.jadwalDao().insert(
                         JadwalEntity(
                             title = title,
                             dateKey = dateKey,
@@ -104,7 +105,9 @@ class JadwalFormActivity : AppCompatActivity() {
                             status = status
                         )
                     )
-                    Toast.makeText(this@JadwalFormActivity, "Jadwal tersimpan", Toast.LENGTH_SHORT).show()
+                    // Pasang notifikasi pengingat 1 jam sebelum jadwal (id baris = id alarm)
+                    PengingatHelper.jadwalkan(this@JadwalFormActivity, idBaru.toInt(), title, dateKey, jam)
+                    Toast.makeText(this@JadwalFormActivity, "Jadwal tersimpan, pengingat aktif 1 jam sebelumnya", Toast.LENGTH_SHORT).show()
                     finish()
                 } catch (e: Exception) {
                     binding.btnSimpanJadwal.isEnabled = true
