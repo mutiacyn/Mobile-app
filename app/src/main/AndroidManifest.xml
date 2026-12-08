@@ -65,6 +65,10 @@
             android:name=".Kesehatan.KontakBidanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Kehamilan.KehamilanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

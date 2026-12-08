@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.mutia.BaseActivity
 import com.example.mutia.DetailActivity
 import com.example.mutia.Edukasi.EdukasiActivity
+import com.example.mutia.Kehamilan.KehamilanActivity
 import com.example.mutia.R
 import com.example.mutia.databinding.FragmentBerandaBinding
 
@@ -30,6 +31,9 @@ class BerandaFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.btnKesehatanIbu.setOnClickListener {
             (requireActivity() as? BaseActivity)?.navigateToTab(R.id.health)
+        }
+        binding.btnKalkulatorKehamilan.setOnClickListener {
+            startActivity(Intent(requireContext(), KehamilanActivity::class.java))
         }
         binding.btnKalender.setOnClickListener {
             (requireActivity() as? BaseActivity)?.navigateToTab(R.id.jadwal)
