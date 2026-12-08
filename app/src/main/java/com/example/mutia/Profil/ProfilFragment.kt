@@ -15,10 +15,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
+import com.bumptech.glide.signature.ObjectKey
 import com.example.mutia.DetailActivity
 import com.example.mutia.LoginActivity
 import com.example.mutia.R
 import com.example.mutia.databinding.FragmentProfilBinding
+import com.example.mutia.databinding.ItemMenuProfilBinding
 
 class ProfilFragment : Fragment() {
 
@@ -64,22 +66,9 @@ class ProfilFragment : Fragment() {
             subtitle = "MomCare"
             setDisplayHomeAsUpEnabled(false)
             setDisplayShowHomeEnabled(true)
-            setLogo(R.drawable.momcare_logo)
+            setLogo(R.drawable.momcare_logo_toolbar)
             setDisplayUseLogoEnabled(true)
         }
-
-        // Foto profil
-        val urlFoto = "https://avatar.iran.liara.run/public/8"
-
-        Glide.with(ctx)
-            .load(urlFoto)
-            .circleCrop()
-            .into(binding.imgAvatar)
-
-        Glide.with(ctx)
-            .load(urlFoto)
-            .circleCrop()
-            .into(binding.imgAvatarToolbar)
 
         // Background komponen profil
         binding.tvBadgeVerifikasi.background = bentuk(
@@ -105,23 +94,20 @@ class ProfilFragment : Fragment() {
             ).show()
         }
 
-        // Tombol edit profil
-        binding.btnEditProfil.setOnClickListener {
-            Toast.makeText(
-                ctx,
-                "Edit profil",
-                Toast.LENGTH_SHORT
-            ).show()
+        // Tombol edit profil & avatar toolbar -> halaman Edit Profil
+        binding.btnEditProfil.setOnClickListener { bukaEditProfil() }
+        binding.imgAvatarToolbar.setOnClickListener { bukaEditProfil() }
+
+        // ListView dengan item custom (ikon + judul + panah)
+        binding.listViewMenu.adapter = MenuProfilAdapter()
+
+        // Versi aplikasi di bawah daftar menu
+        val versi = try {
+            ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
+        } catch (e: Exception) {
+            null
         }
-
-        // ArrayAdapter menggunakan simple_list_item_1
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_list_item_1,
-            dataList
-        )
-
-        binding.listViewMenu.adapter = adapter
+        binding.tvVersi.text = "MomCare versi ${versi ?: "1.0"}"
 
         // Aksi ketika item ListView diklik
         binding.listViewMenu.setOnItemClickListener { _, _, position, _ ->
@@ -146,6 +132,75 @@ class ProfilFragment : Fragment() {
                     ).show()
                 }
             }
+        }
+    }
+
+    // Data profil dimuat ulang setiap halaman tampil (termasuk setelah Edit Profil disimpan)
+    override fun onResume() {
+        super.onResume()
+        tampilkanProfil()
+    }
+
+    private fun tampilkanProfil() {
+        val ctx = requireContext()
+        val data = ProfilPref.baca(ctx)
+        binding.tvNama.text = data.nama
+        binding.tvEmail.text = data.email.ifEmpty { "Email belum diisi" }
+        binding.tvTelepon.text = data.telepon.ifEmpty { "No. telepon belum diisi" }
+
+        // Foto profil: foto pilihan Ibu (jika ada), atau gambar bawaan.
+        // (URL avatar lama avatar.iran.liara.run sudah tidak aktif / 404)
+        val fileFoto = ProfilPref.fileFoto(ctx)
+        listOf(binding.imgAvatar, binding.imgAvatarToolbar).forEach { target ->
+            val request = if (fileFoto.exists()) {
+                // signature: agar Glide memuat ulang saat foto diganti
+                Glide.with(this).load(fileFoto).signature(ObjectKey(fileFoto.lastModified()))
+            } else {
+                Glide.with(this).load(R.drawable.logo_ibu_hamil)
+            }
+            request.circleCrop().into(target)
+        }
+    }
+
+    private fun bukaEditProfil() {
+        startActivity(Intent(requireContext(), EditProfilActivity::class.java))
+    }
+
+    // Ikon untuk setiap menu (urutannya sama dengan dataList)
+    private val ikonMenu = listOf(
+        R.drawable.ic_bell,
+        android.R.drawable.ic_lock_idle_lock,
+        R.drawable.ic_pengaturan,
+        android.R.drawable.ic_menu_help,
+        android.R.drawable.ic_menu_info_details,
+        android.R.drawable.ic_lock_power_off
+    )
+
+    // Adapter ListView: ikon dalam kotak pink, judul, dan panah; "Keluar dari Akun" berwarna merah
+    private inner class MenuProfilAdapter :
+        ArrayAdapter<String>(requireContext(), 0, dataList) {
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val itemBinding = if (convertView == null) {
+                ItemMenuProfilBinding.inflate(layoutInflater, parent, false)
+            } else {
+                ItemMenuProfilBinding.bind(convertView)
+            }
+
+            val judul = dataList[position]
+            val keluar = judul == "Keluar dari Akun"
+            val warna = Color.parseColor(if (keluar) "#C0392B" else "#8A4B5E")
+
+            itemBinding.tvJudulMenu.text = judul
+            itemBinding.tvJudulMenu.setTextColor(Color.parseColor(if (keluar) "#C0392B" else "#33252D"))
+            itemBinding.imgIkonMenu.setImageResource(ikonMenu[position])
+            itemBinding.imgIkonMenu.setColorFilter(warna)
+            itemBinding.imgIkonMenu.background = GradientDrawable().apply {
+                setColor(Color.parseColor(if (keluar) "#FDE2E1" else "#FCE4EC"))
+                cornerRadius = 12 * resources.displayMetrics.density
+            }
+            itemBinding.tvPanah.visibility = if (keluar) View.GONE else View.VISIBLE
+            return itemBinding.root
         }
     }
 

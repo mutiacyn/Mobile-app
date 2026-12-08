@@ -42,7 +42,7 @@ class KehamilanActivity : AppCompatActivity() {
             subtitle = "MomCare"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
-            setLogo(R.drawable.momcare_logo)
+            setLogo(R.drawable.momcare_logo_toolbar)
             setDisplayUseLogoEnabled(true)
         }
 

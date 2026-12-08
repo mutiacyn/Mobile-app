@@ -48,7 +48,7 @@ class KesehatanFragment : Fragment() {
             subtitle = "MomCare"
             setDisplayHomeAsUpEnabled(false)
             setDisplayShowHomeEnabled(true)
-            setLogo(R.drawable.momcare_logo)
+            setLogo(R.drawable.momcare_logo_toolbar)
             setDisplayUseLogoEnabled(true)
         }
 

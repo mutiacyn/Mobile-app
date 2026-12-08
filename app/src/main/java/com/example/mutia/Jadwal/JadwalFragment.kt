@@ -74,11 +74,11 @@ class JadwalFragment : Fragment() {
         val activity = requireActivity() as AppCompatActivity
         activity.setSupportActionBar(binding.toolbar)
         activity.supportActionBar?.apply {
-            title = " Jadwal"
-            subtitle = " MomCare"
+            title = "Jadwal"        // jarak dengan logo diatur oleh momcare_logo_toolbar (inset 12dp)
+            subtitle = "MomCare"
             setDisplayHomeAsUpEnabled(false)   // tidak ada ikon kembali
             setDisplayShowHomeEnabled(true)    // dibutuhkan supaya logo tampil
-            setLogo(R.drawable.momcare_logo)
+            setLogo(R.drawable.momcare_logo_toolbar)
             setDisplayUseLogoEnabled(true)
         }
 

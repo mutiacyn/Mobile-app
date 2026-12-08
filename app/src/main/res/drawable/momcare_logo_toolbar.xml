@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo MomCare untuk Toolbar: logo yang sama + ruang kosong 12dp di kanan,
+     supaya jarak logo dengan judul sama di semua halaman -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/momcare_logo"
+    android:insetRight="12dp" />

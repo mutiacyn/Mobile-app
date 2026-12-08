@@ -102,29 +102,31 @@
             </com.google.android.material.card.MaterialCardView>
 
 
-            <!-- 2. CARD JANJI MENDATANG -->
+            <!-- 2. CARD JANJI MENDATANG (jadwal terdekat dari Room, diisi di BerandaFragment) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardJanjiMendatang"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                android:backgroundTint="#FFF5F0"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#FDF0F4"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="0dp"
-                app:strokeColor="#E2C8B9"
+                app:strokeColor="#E8CFDC"
                 app:strokeWidth="1dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="20dp">
+                    android:padding="18dp">
 
                     <!-- ICON HEADER -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardHeaderIcon"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        app:cardBackgroundColor="#EFE1D8"
+                        app:cardBackgroundColor="#FFFFFF"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:layout_constraintStart_toStartOf="parent"
@@ -135,9 +137,10 @@
                             android:id="@+id/ivHeaderIcon"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:padding="10dp"
+                            android:contentDescription="Janji mendatang"
+                            android:padding="11dp"
                             app:srcCompat="@drawable/ic_calender"
-                            app:tint="#5D3A29" />
+                            app:tint="#8A4B5E" />
 
                     </com.google.android.material.card.MaterialCardView>
 
@@ -147,9 +150,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
+                        android:layout_marginEnd="8dp"
                         android:letterSpacing="0.05"
                         android:text="JANJI MENDATANG"
-                        android:textColor="#7A5643"
+                        android:textColor="#8A4B5E"
                         android:textSize="11sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toStartOf="@id/cardBadgeCountdown"
@@ -163,8 +167,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_marginTop="2dp"
-                        android:lineSpacingExtra="2dp"
-                        android:text="Pemeriksaan Kehamilan\nTrimester 2"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="Pemeriksaan Kehamilan"
                         android:textColor="#1B1B21"
                         android:textSize="17sp"
                         android:textStyle="bold"
@@ -177,7 +183,7 @@
                         android:id="@+id/cardBadgeCountdown"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:cardBackgroundColor="#6D4330"
+                        app:cardBackgroundColor="#8A4B5E"
                         app:cardCornerRadius="50dp"
                         app:cardElevation="0dp"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -203,10 +209,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:backgroundTint="@color/white"
+                        app:cardBackgroundColor="#FFFFFF"
                         app:cardCornerRadius="18dp"
                         app:cardElevation="0dp"
-                        app:layout_constraintTop_toBottomOf="@id/tvTitleJanji"
+                        app:layout_constraintTop_toBottomOf="@id/cardHeaderIcon"
                         app:strokeWidth="0dp">
 
                         <LinearLayout
@@ -215,7 +221,7 @@
                             android:orientation="vertical"
                             android:padding="14dp">
 
-                            <!-- TANGGAL -->
+                            <!-- TANGGAL & JAM -->
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -225,32 +231,35 @@
                                 <com.google.android.material.card.MaterialCardView
                                     android:layout_width="32dp"
                                     android:layout_height="32dp"
-                                    app:cardBackgroundColor="#F4EFEF"
-                                    app:cardCornerRadius="8dp"
+                                    app:cardBackgroundColor="#FCE4EC"
+                                    app:cardCornerRadius="10dp"
                                     app:cardElevation="0dp"
                                     app:strokeWidth="0dp">
 
                                     <ImageView
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
-                                        android:padding="6dp"
+                                        android:contentDescription="Tanggal"
+                                        android:padding="7dp"
                                         app:srcCompat="@drawable/ic_calender"
-                                        app:tint="#6D4330" />
+                                        app:tint="#8A4B5E" />
 
                                 </com.google.android.material.card.MaterialCardView>
 
                                 <TextView
-                                    android:layout_width="wrap_content"
+                                    android:id="@+id/tvTanggalJanji"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="12dp"
-                                    android:text="12 Oktober 2026 • 09.00 WIB"
+                                    android:layout_weight="1"
+                                    android:text="12 Desember 2026 • 09.00 WIB"
                                     android:textColor="#1B1B21"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
 
                             </LinearLayout>
 
-                            <!-- LOKASI -->
+                            <!-- KATEGORI & STATUS -->
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -261,28 +270,30 @@
                                 <com.google.android.material.card.MaterialCardView
                                     android:layout_width="32dp"
                                     android:layout_height="32dp"
-                                    app:cardBackgroundColor="#F4EFEF"
-                                    app:cardCornerRadius="8dp"
+                                    app:cardBackgroundColor="#FCE4EC"
+                                    app:cardCornerRadius="10dp"
                                     app:cardElevation="0dp"
                                     app:strokeWidth="0dp">
 
                                     <ImageView
                                         android:layout_width="match_parent"
                                         android:layout_height="match_parent"
-                                        android:padding="6dp"
+                                        android:contentDescription="Kategori"
+                                        android:padding="7dp"
                                         app:srcCompat="@drawable/ic_apps"
-                                        app:tint="#6D4330" />
+                                        app:tint="#8A4B5E" />
 
                                 </com.google.android.material.card.MaterialCardView>
 
                                 <TextView
-                                    android:layout_width="wrap_content"
+                                    android:id="@+id/tvKeteranganJanji"
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="12dp"
-                                    android:text="Puskesmas Melati / dr. Sarah, Sp.OG"
-                                    android:textColor="#666666"
-                                    android:textSize="13sp"
-                                    android:textStyle="bold" />
+                                    android:layout_weight="1"
+                                    android:text="Pemeriksaan • Terjadwal"
+                                    android:textColor="#5E545B"
+                                    android:textSize="13sp" />
 
                             </LinearLayout>
 

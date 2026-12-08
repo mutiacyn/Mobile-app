@@ -32,7 +32,7 @@ class WebViewActivity : AppCompatActivity() {
             title = "Artikel Kesehatan"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
-            setLogo(R.drawable.momcare_logo)
+            setLogo(R.drawable.momcare_logo_toolbar)
             setDisplayUseLogoEnabled(true)
         }
 

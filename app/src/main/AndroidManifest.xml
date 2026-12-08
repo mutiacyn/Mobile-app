@@ -73,6 +73,10 @@
             android:name=".Kehamilan.KehamilanActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Profil.EditProfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Notifikasi pengingat jadwal -->
         <receiver

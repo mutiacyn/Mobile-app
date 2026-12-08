@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mutia.Data.Api.RetrofitClient
 import com.example.mutia.Data.model.CatatanKesehatan
 import com.example.mutia.Data.model.JenisKesehatan
+import com.example.mutia.R
 import com.example.mutia.databinding.ActivityCatatanKesehatanBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -63,6 +64,8 @@ class CatatanKesehatanActivity : AppCompatActivity() {
             subtitle = "MomCare"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
+            setLogo(R.drawable.momcare_logo_toolbar)   // logo seperti halaman lain
+            setDisplayUseLogoEnabled(true)
         }
 
         adapter = CatatanKesehatanAdapter(

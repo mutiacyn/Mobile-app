@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mutia.Data.Api.RetrofitClient
 import com.example.mutia.Data.model.Kontak
+import com.example.mutia.R
 import com.example.mutia.databinding.ActivityKontakBidanBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -47,6 +48,8 @@ class KontakBidanActivity : AppCompatActivity() {
             subtitle = "MomCare"
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowHomeEnabled(true)
+            setLogo(R.drawable.momcare_logo_toolbar)   // logo seperti halaman lain
+            setDisplayUseLogoEnabled(true)
         }
 
         adapter = KontakAdapter(

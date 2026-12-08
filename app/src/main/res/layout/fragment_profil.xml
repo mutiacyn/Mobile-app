@@ -224,6 +224,17 @@
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Versi aplikasi -->
+            <TextView
+                android:id="@+id/tvVersi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="MomCare versi 1.0"
+                android:textColor="#B9A9B1"
+                android:textSize="12sp" />
+
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
