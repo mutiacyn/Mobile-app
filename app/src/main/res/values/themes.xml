@@ -1,8 +1,29 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Mutia" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Base application theme.
+         Selalu tema TERANG (Light): seluruh layout memakai warna terang (kartu putih, teks gelap),
+         jadi tidak ikut mode gelap HP agar tampilan tidak rusak. -->
+    <style name="Base.Theme.Mutia" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Warna utama MomCare -->
+        <item name="colorPrimary">#8A4B5E</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FCE4EC</item>
+        <item name="colorOnPrimaryContainer">#3B0A1C</item>
+        <item name="colorSecondary">#D8859A</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#F8E1E8</item>
+        <item name="colorOnSecondaryContainer">#33252D</item>
+
+        <!-- Latar & permukaan -->
+        <item name="android:colorBackground">#FAF8FC</item>
+        <item name="android:windowBackground">#FAF8FC</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#1B1B21</item>
+        <item name="colorOnSurfaceVariant">#5E545B</item>
+        <item name="colorOutline">#E8CFDC</item>
+
+        <!-- Ikon status bar & navigation bar gelap (karena latar terang) -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="Theme.Mutia" parent="Base.Theme.Mutia" />

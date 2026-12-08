@@ -53,9 +53,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="16dp"
-                android:backgroundTint="@color/white"
+                app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="24dp"
-                app:cardElevation="2dp">
+                app:cardElevation="0dp"
+                app:strokeColor="#E8CFDC"
+                app:strokeWidth="1dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -325,9 +327,7 @@
                 android:id="@+id/gridMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp"
-                app:columnCount="1"
-                app:useDefaultMargins="true">
+                app:columnCount="1">
 
                 <!-- 4. CARD KESEHATAN IBU -->
                 <com.google.android.material.card.MaterialCardView
@@ -337,7 +337,7 @@
                     android:layout_marginBottom="16dp"
                     android:backgroundTint="@color/white"
                     app:cardCornerRadius="20dp"
-                    app:strokeColor="#8A4B5E"
+                    app:strokeColor="#E8CFDC"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -393,7 +393,7 @@
                     android:layout_marginBottom="16dp"
                     android:backgroundTint="@color/white"
                     app:cardCornerRadius="20dp"
-                    app:strokeColor="#8A4B5E"
+                    app:strokeColor="#E8CFDC"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -448,7 +448,7 @@
                     android:layout_marginBottom="16dp"
                     android:backgroundTint="@color/white"
                     app:cardCornerRadius="20dp"
-                    app:strokeColor="#D4D2E0"
+                    app:strokeColor="#E8CFDC"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -487,7 +487,7 @@
                             android:id="@+id/btnKalender"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:backgroundTint="#303037"
+                            android:backgroundTint="#8A4B5E"
                             android:text="Buka Kalender"
                             app:cornerRadius="12dp" />
 
@@ -507,7 +507,7 @@
                     android:focusable="true"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="#E8C6D5"
+                    app:strokeColor="#E8CFDC"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -569,7 +569,7 @@
                     android:backgroundTint="@color/white"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="#E8C6D5"
+                    app:strokeColor="#E8CFDC"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
