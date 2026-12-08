@@ -25,7 +25,7 @@ class EdukasiAktivitasFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val adapter = EdukasiAdapter(EdukasiData.aktivitas) { selected ->
+        val adapter = EdukasiAdapter(EdukasiData.aktivitas, tinggiFotoDp = 180) { selected ->
             Toast.makeText(
                 requireContext(),
                 "Anda memilih ${selected.title}",

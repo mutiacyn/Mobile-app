@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Desain satu item: gambar (emoji), judul, keterangan -->
+<!-- LOKASI: res/layout/item_edukasi.xml -->
+<!-- FUNGSI: satu kartu edukasi: foto asli (internet), label durasi, judul, keterangan, kredit foto -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,7 +10,7 @@
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="20dp"
     app:cardElevation="0dp"
     app:strokeColor="#E8CFDC"
     app:strokeWidth="1dp">
@@ -19,25 +20,41 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Foto + label durasi di pojok kiri atas -->
         <FrameLayout
             android:id="@+id/layoutGambar"
             android:layout_width="match_parent"
-            android:layout_height="130dp">
+            android:layout_height="140dp">
+
+            <ImageView
+                android:id="@+id/imgEdukasi"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Foto edukasi"
+                android:scaleType="centerCrop" />
 
             <TextView
-                android:id="@+id/tvEdukasiEmoji"
+                android:id="@+id/tvDurasi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="🥬"
-                android:textSize="56sp" />
+                android:layout_gravity="top|start"
+                android:layout_margin="10dp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="20 menit"
+                android:textColor="#8A4B5E"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
         </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:paddingHorizontal="14dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="10dp">
 
             <TextView
                 android:id="@+id/tvEdukasiTitle"
@@ -47,20 +64,31 @@
                 android:maxLines="1"
                 android:text="judul_edukasi"
                 android:textColor="#33252D"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvEdukasiSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:maxLines="2"
-                android:minLines="2"
                 android:text="keterangan_edukasi"
                 android:textColor="#827780"
                 android:textSize="12sp" />
+
+            <!-- Kredit foto (syarat lisensi Creative Commons) -->
+            <TextView
+                android:id="@+id/tvKreditFoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Foto: nama · lisensi"
+                android:textColor="#B9A9B1"
+                android:textSize="9sp" />
 
         </LinearLayout>
     </LinearLayout>

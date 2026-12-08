@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:background="#FBF8FF"
             app:tabGravity="fill"
-            app:tabIconTint="#FF0000"
+            app:tabIconTint="@color/tab_ikon_edukasi"
             app:tabIndicatorColor="#8A4B5E"
             app:tabIndicatorFullWidth="false"
             app:tabIndicatorHeight="3dp"

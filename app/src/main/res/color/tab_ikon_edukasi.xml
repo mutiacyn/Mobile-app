@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOKASI: res/color/tab_ikon_edukasi.xml -->
+<!-- FUNGSI: warna ikon tab Edukasi: marun saat dipilih, abu-abu saat tidak dipilih -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#8A4B5E" android:state_selected="true" />
+    <item android:color="#B9A9B1" />
+</selector>
